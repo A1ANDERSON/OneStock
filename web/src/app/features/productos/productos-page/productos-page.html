@@ -1,0 +1,83 @@
+<div class="page-header">
+  <div>
+    <h2>Productos</h2>
+    <p>Gestiona los productos del inventario.</p>
+  </div>
+
+  <button class="primary-button">+ Nuevo producto</button>
+</div>
+
+<div class="panel">
+  <div class="filters">
+    <input type="text" placeholder="Buscar por código, nombre o código de barra..." />
+
+    <select>
+      <option>Todas las categorías</option>
+    </select>
+
+    <select>
+      <option>Todas las marcas</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Marca</th>
+        <th>Precio venta</th>
+        <th>Stock</th>
+        <th>Stock mínimo</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @if (cargando) {
+        <tr>
+          <td colspan="9">Cargando productos...</td>
+        </tr>
+      }
+
+      @if (!cargando && error) {
+        <tr>
+          <td colspan="9">{{ error }}</td>
+        </tr>
+      }
+
+      @if (!cargando && !error && productos.length === 0) {
+        <tr>
+          <td colspan="9">No hay productos registrados</td>
+        </tr>
+      }
+
+      @for (producto of productos; track producto.id) {
+        <tr>
+          <td>{{ producto.codigo }}</td>
+          <td>{{ producto.nombre }}</td>
+          <td>{{ producto.categoria || 'Sin categoria' }}</td>
+          <td>{{ producto.marca || 'Sin marca' }}</td>
+          <td>{{ producto.precio_venta }}</td>
+          <td>{{ producto.stock }}</td>
+          <td>{{ producto.stock_minimo }}</td>
+          <td>
+            <span
+              class="status"
+              [class.low]="+producto.stock <= +producto.stock_minimo"
+              [class.ok]="+producto.stock > +producto.stock_minimo"
+            >
+              {{ +producto.stock <= +producto.stock_minimo ? 'Stock bajo' : 'En stock' }}
+            </span>
+          </td>
+          <td>
+            <button class="icon-button">✏️</button>
+            <button class="icon-button danger">🗑️</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

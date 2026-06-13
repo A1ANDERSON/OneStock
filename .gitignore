@@ -1,0 +1,9 @@
+# Evitar subir las variables de entorno de la API ( contraseñas y llaves)
+**/.env
+**/.env.local
+**/.env.development
+**/.env.production
+
+# Por si acaso, una regla global para ignorar módulos de node
+**/node_modules/
+**/dist/

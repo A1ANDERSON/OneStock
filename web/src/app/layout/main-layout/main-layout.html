@@ -1,0 +1,138 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">📦</div>
+      <div>
+        <h2>One Stock</h2>
+        <span>Sistema de Inventario</span>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <p class="menu-section">Principal</p>
+
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span>🏠</span>
+        Dashboard
+      </a>
+
+      <p class="menu-section">Inventario</p>
+
+      <a routerLink="/productos" routerLinkActive="active">
+        <span>📦</span>
+        Productos
+      </a>
+
+      <a routerLink="/categorias" routerLinkActive="active">
+        <span>🏷️</span>
+        Categorías
+      </a>
+
+      <a routerLink="/marcas" routerLinkActive="active">
+        <span>🏭</span>
+        Marcas
+      </a>
+
+      <a routerLink="/stock-bajo" routerLinkActive="active">
+        <span>⚠️</span>
+        Stock bajo
+      </a>
+
+      <p class="menu-section">Gestión comercial</p>
+
+      <a routerLink="/clientes" routerLinkActive="active">
+        <span>👥</span>
+        Clientes
+      </a>
+
+      <a routerLink="/proveedores" routerLinkActive="active">
+        <span>🚚</span>
+        Proveedores
+      </a>
+
+      <a routerLink="/compras" routerLinkActive="active">
+        <span>🛒</span>
+        Compras
+      </a>
+
+      <a routerLink="/facturas" routerLinkActive="active">
+        <span>🧾</span>
+        Facturas
+      </a>
+
+      <p class="menu-section">Servicio técnico</p>
+
+      <a routerLink="/equipos" routerLinkActive="active">
+        <span>💻</span>
+        Equipos
+      </a>
+
+      <a routerLink="/ordenes-servicio" routerLinkActive="active">
+        <span>🔧</span>
+        Órdenes de servicio
+      </a>
+
+      <a routerLink="/servicios" routerLinkActive="active">
+        <span>🛠️</span>
+        Servicios
+      </a>
+
+      <a routerLink="/garantias" routerLinkActive="active">
+        <span>✅</span>
+        Garantías
+      </a>
+
+      <p class="menu-section">Finanzas</p>
+
+      <a routerLink="/cuentas-cobrar" routerLinkActive="active">
+        <span>💰</span>
+        Cuentas por cobrar
+      </a>
+
+      <a routerLink="/cuentas-pagar" routerLinkActive="active">
+        <span>💳</span>
+        Cuentas por pagar
+      </a>
+
+      <a routerLink="/pagos" routerLinkActive="active">
+        <span>💵</span>
+        Pagos
+      </a>
+
+      <p class="menu-section">Administración</p>
+
+      <a routerLink="/usuarios" routerLinkActive="active">
+        <span>👤</span>
+        Usuarios
+      </a>
+
+      <a routerLink="/reportes" routerLinkActive="active">
+        <span>📊</span>
+        Reportes
+      </a>
+
+      <a routerLink="/configuracion" routerLinkActive="active">
+        <span>⚙️</span>
+        Configuración
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Panel Administrativo</h1>
+        <p>Gestión general del sistema OneStock</p>
+      </div>
+
+      <div class="user-box">
+        <span>Admin Usuario</span>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>
