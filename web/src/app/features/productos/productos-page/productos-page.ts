@@ -45,4 +45,24 @@ export class ProductosPage implements OnInit {
       },
     });
   }
+
+  eliminarProducto(producto: Producto): void {
+    const confirmar = confirm(`Estas seguro de eliminar el producto? '${producto.nombre}'`);
+
+    if (!confirmar) {
+      return;
+    }
+
+    this.productosService.eliminarProducto(producto.id).subscribe({
+      next: () => {
+        //Crea un nuevo arreglo con todos los productos excepto el eliminado.
+        this.productos = this.productos.filter((item) => item.id !== producto.id);
+        this.changeDetectorRef.markForCheck();
+      },
+      error: (error) => {
+        console.error('Error al eliminar producto:', error);
+        alert('No se pudo eliminar el producto');
+      },
+    });
+  }
 }
